@@ -88,6 +88,19 @@ def janken_play():
                            is_win=is_win)
 
 
+@app.route("/uranai")
+def uranai():
+    # 占いの入力画面のテンプレートを呼び出し
+    return render_template("uranai_form.html")
+
+
+@app.route("/uranai/play", methods=["POST"])
+def uranai_play():
+    birthday_str = request.form.get("birthday", "")
+    name = request.form.get("name", "").strip()
+    return f"受信確認: 生年月日={birthday_str}, 名前={name}"
+
+
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)

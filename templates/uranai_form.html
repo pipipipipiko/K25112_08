@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>占い</title>
+</head>
+<body>
+  <main>
+    <h1>占い</h1>
+    <form action="/uranai/play" method="POST">
+      <p>
+        <label for="birthday">生年月日：</label>
+        <input type="date" id="birthday" name="birthday">
+      </p>
+      <p>
+        <label for="name">名前：</label>
+        <input type="text" id="name" name="name">
+      </p>
+      <button type="submit">占う</button>
+    </form>
+  </main>
+</body>
+</html>
