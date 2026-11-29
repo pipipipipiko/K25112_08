@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>占い</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="uranai-card">
+    <h1>占い</h1>
+    <form action="/uranai/play" method="POST">
+      <div class="form-group">
+        <label for="birthday">生年月日</label>
+        <input type="date" id="birthday" name="birthday">
+      </div>
+      <div class="form-group">
+        <label for="name">名前</label>
+        <input type="text" id="name" name="name" placeholder="例：たろう">
+      </div>
+      <button type="submit" class="submit-btn">占う</button>
+    </form>
+  </main>
+</body>
+</html>

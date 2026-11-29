@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="uranai-card">
+    <h1>占い結果</h1>
+   <div class="result-box">
+        # 入力不備の時は入力不備のメッセージのみ表示する
+        <p>名前：{{ name if name else "未入力" }}</p>
+        {% if not is_error %}
+        <p class="result-rank">ラッキーレベル {{ rank }}</p>
+        {% endif %}
+        <p class="result-message">{{ message }}</p>
+    </div>
+    <p style="text-align: center;">
+      <a href="/uranai" class="back-link">もう一度占う</a>
+    </p>
+  </main>
+</body>
+</html>

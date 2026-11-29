@@ -1,7 +1,44 @@
+from datetime import datetime # 日付用
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
+
+# 占いの評価
+RESULTS_TABLE = [5, 1, 3, 2, 4]
+
+# 5段階評価
+URANAI_MESSAGES = {
+    1: "今日は全然ダメな1日。でも気にしないで!全部世界が悪い!",
+    2: "今日はあまり良くない1日。さっさと寝て明日を待とう!",
+    3: "今日はいつも通りの1日。ルーティーンをこなそう。",
+    4: "今日はまあまあいい1日!今のうちにやるべきことをぜんぶやろう!",
+    5: "今日は絶好調の1日!やりたかったことぜんぶやっちゃおう!",
+}
+
+# 不備の場合
+INVALID_RANK = 1
+INVALID_MESSAGE = "入力不備で占えませんでした"
+
+
+def calculate_uranai(birthday_str: str, name: str) -> tuple[int, str]:
+    cleaned_name = name.strip()
+    if not birthday_str or not cleaned_name:
+        return INVALID_RANK, INVALID_MESSAGE
+
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        return INVALID_RANK, INVALID_MESSAGE
+
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+    birth_int = int(birth_date.strftime("%Y%m%d"))
+
+    diff = abs(today_int - birth_int)
+    index = (diff * len(cleaned_name)) % 5
+    rank = RESULTS_TABLE[index]
+    message = URANAI_MESSAGES[rank]
+    return rank, message
 
 # 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
 @app.route('/')
@@ -87,7 +124,27 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+# 4. 占いアプリの入力フォーム
+@app.route("/uranai")
+def uranai():
+    # 占いの入力画面のテンプレートを呼び出し
+    return render_template("uranai_form.html")
+
+# 5. 占いアプリの処理
+@app.route("/uranai/play", methods=["POST"])
+def uranai_play():
+    birthday_str = request.form.get("birthday", "")
+    name = request.form.get("name", "")
+    rank, message = calculate_uranai(birthday_str, name)
+    is_error = (message == INVALID_MESSAGE)
+    return render_template(
+        "uranai_play.html",
+        name=name.strip(),
+        rank=rank,
+        message=message,
+        is_error=is_error,
+    )
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
-    app.run(host="0.0.0.0", port=8888, debug=True)
+    app.run(host="0.0.0.0", port=25112, debug=True)
