@@ -9,7 +9,6 @@
   <main class="uranai-card">
     <h1>占い結果</h1>
    <div class="result-box">
-        # 入力不備の時は入力不備のメッセージのみ表示する
         <p>名前：{{ name if name else "未入力" }}</p>
         {% if not is_error %}
         <p class="result-rank">ラッキーレベル {{ rank }}</p>
