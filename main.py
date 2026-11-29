@@ -136,7 +136,14 @@ def uranai_play():
     birthday_str = request.form.get("birthday", "")
     name = request.form.get("name", "")
     rank, message = calculate_uranai(birthday_str, name)
-    return f"名前: {name.strip()} / 占い結果: {rank} / メッセージ: {message}"
+    is_error = (message == INVALID_MESSAGE)
+    return render_template(
+        "uranai_play.html",
+        name=name.strip(),
+        rank=rank,
+        message=message,
+        is_error=is_error,
+    )
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
