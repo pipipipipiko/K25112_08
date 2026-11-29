@@ -131,6 +131,7 @@ def uranai():
     return render_template("uranai_form.html")
 
 # 5. 占いアプリの処理
+# 入力不備の時は入力不備のメッセージのみ表示する
 @app.route("/uranai/play", methods=["POST"])
 def uranai_play():
     birthday_str = request.form.get("birthday", "")
